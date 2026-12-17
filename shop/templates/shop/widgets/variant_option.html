@@ -1,0 +1,5 @@
+<label class="variant-option{% if widget.attrs.disabled %} is-disabled{% endif %}">
+    <input type="radio" name="{{ widget.name }}" value="{{ widget.value }}"{% include "django/forms/widgets/attrs.html" %}>
+    <span class="variant-name">{{ widget.label }}</span>
+    <span class="variant-stock">{% if widget.variant.stock %}{{ widget.variant.stock }} шт.{% else %}нет в наличии{% endif %}</span>
+</label>

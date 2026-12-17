@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}СпортПит — спортивное питание в Чите{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="{% url 'index' %}" class="logo"><span class="logo-mark"></span>СпортПит</a>
+            {% include 'includes/navigation.html' %}
+        </div>
+    </header>
+
+    {% block hero %}{% endblock %}
+
+    <main>
+        <div class="container">
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <a href="{% url 'index' %}" class="logo"><span class="logo-mark"></span>СпортПит</a>
+                <p>Магазин спортивного питания и экипировки</p>
+            </div>
+            <div>
+                <p>г. Чита, ул. Ленина, 100</p>
+                <p>Ежедневно с 10:00 до 20:00</p>
+            </div>
+            <div>
+                <p><a href="{% url 'catalog' %}">Каталог</a></p>
+                <p><a href="{% url 'contacts' %}">Контакты и доставка</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

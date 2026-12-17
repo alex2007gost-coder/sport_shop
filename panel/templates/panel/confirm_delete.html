@@ -1,0 +1,16 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <h1>{{ title }}</h1>
+
+    <div class="card form-card">
+        <p>Вы уверены, что хотите удалить "{{ object }}"?</p>
+        <p>Это действие необратимо.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="javascript:history.back()" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <div class="section-title">
+        <h1>Промокоды</h1>
+        <a href="{% url 'panel_promocode_add' %}" class="btn">Добавить промокод</a>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Код</th>
+                    <th>Скидка</th>
+                    <th>Действует до</th>
+                    <th>Состояние</th>
+                    <th>На главной</th>
+                    <th>Заказов</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for promo in promo_codes %}
+                    <tr>
+                        <td><strong>{{ promo.code }}</strong><br><span class="muted">{{ promo.description }}</span></td>
+                        <td>{{ promo.discount_percent }}%</td>
+                        <td>{{ promo.valid_until|date:"d.m.Y" }}</td>
+                        <td>
+                            {% if not promo.is_active %}
+                                <span class="text-danger">Выключен</span>
+                            {% elif promo.valid_until < today %}
+                                <span class="text-danger">Истёк</span>
+                            {% else %}
+                                Действует
+                            {% endif %}
+                        </td>
+                        <td>{% if promo.show_on_main %}Да{% else %}Нет{% endif %}</td>
+                        <td>{{ promo.orders_count }}</td>
+                        <td class="text-right">
+                            <div class="row-actions">
+                                <a href="{% url 'panel_promocode_edit' pk=promo.pk %}" class="btn btn-secondary btn-small">Изменить</a>
+                                <a href="{% url 'panel_promocode_delete' pk=promo.pk %}" class="btn btn-danger btn-small">Удалить</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7">Промокодов нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

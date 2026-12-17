@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Панель управления — СпортПит{% endblock %}
+
+{% block content %}
+    <div class="panel">
+        <aside class="panel-menu">
+            {% with url_name=request.resolver_match.url_name %}
+                <a href="{% url 'panel_dashboard' %}" {% if url_name == 'panel_dashboard' %}class="active"{% endif %}>Статистика</a>
+                <a href="{% url 'panel_orders' %}" {% if 'order' in url_name %}class="active"{% endif %}>Заказы</a>
+                <div class="menu-title">Каталог</div>
+                <a href="{% url 'panel_products' %}" {% if 'product' in url_name or 'variant' in url_name %}class="active"{% endif %}>Товары и вкусы</a>
+                <a href="{% url 'panel_categories' %}" {% if 'categor' in url_name %}class="active"{% endif %}>Категории</a>
+                <a href="{% url 'panel_brands' %}" {% if 'brand' in url_name %}class="active"{% endif %}>Бренды</a>
+                <a href="{% url 'panel_goals' %}" {% if 'goal' in url_name %}class="active"{% endif %}>Цели</a>
+                <div class="menu-title">Скидки</div>
+                <a href="{% url 'panel_promocodes' %}" {% if 'promocode' in url_name %}class="active"{% endif %}>Промокоды</a>
+                <a href="{% url 'panel_cards' %}" {% if 'card' in url_name %}class="active"{% endif %}>Дисконтные карты</a>
+                {% if user.is_shop_admin %}
+                    <div class="menu-title">Доступ</div>
+                    <a href="{% url 'panel_users' %}" {% if 'user' in url_name %}class="active"{% endif %}>Пользователи</a>
+                {% endif %}
+            {% endwith %}
+        </aside>
+
+        <section>
+            {% block panel_content %}{% endblock %}
+        </section>
+    </div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <div class="section-title">
+        <h1>Пользователи</h1>
+        <a href="{% url 'panel_user_add' %}" class="btn">Добавить пользователя</a>
+    </div>
+
+    <form method="get" class="toolbar">
+        <input type="text" name="q" value="{{ q }}" placeholder="Логин, фамилия, email, телефон">
+        <select name="role">
+            <option value="">Все роли</option>
+            {% for value, label in roles %}
+                <option value="{{ value }}" {% if value == current_role %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn">Найти</button>
+        <a href="{% url 'panel_users' %}" class="btn btn-secondary">Сбросить</a>
+    </form>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Логин</th>
+                    <th>ФИО</th>
+                    <th>Контакты</th>
+                    <th>Роль</th>
+                    <th>Заказов</th>
+                    <th>Доступ</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in users_list %}
+                    <tr>
+                        <td>{{ item.username }}</td>
+                        <td>{{ item.last_name }} {{ item.first_name }}</td>
+                        <td>{{ item.email|default:"—" }}<br><span class="muted">{{ item.phone }}</span></td>
+                        <td>{{ item.get_role_display }}{% if item.is_superuser %} (суперпользователь){% endif %}</td>
+                        <td>{{ item.orders_count }}</td>
+                        <td>{% if item.is_active %}Активен{% else %}<span class="text-danger">Заблокирован</span>{% endif %}</td>
+                        <td class="text-right"><a href="{% url 'panel_user_edit' pk=item.pk %}" class="btn btn-secondary btn-small">Изменить</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7">Пользователи не найдены.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'includes/pagination.html' %}
+{% endblock %}

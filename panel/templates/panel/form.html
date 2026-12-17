@@ -1,0 +1,14 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <h1>{{ title }}</h1>
+
+    <div class="card form-card">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Сохранить</button>
+            <a href="javascript:history.back()" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+{% endblock %}

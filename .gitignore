@@ -1,0 +1,20 @@
+# Виртуальное окружение и кэш Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# База данных с реальными пользователями и заказами — не публикуем
+db.sqlite3
+db.sqlite3-journal
+
+# Файлы, загруженные через сайт (демо-фото из media/products и media/categories остаются)
+media/certificates/
+
+# IDE и системные файлы
+.idea/
+.vscode/
+.DS_Store
+
+# Секреты
+.env

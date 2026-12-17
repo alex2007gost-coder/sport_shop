@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block hero %}
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <h1>Питание для тех, кто тренируется</h1>
+                <p>Протеины, аминокислоты, витамины и экипировка. Магазин в Чите с доставкой по городу за 1–2 дня.</p>
+                <a href="{% url 'catalog' %}" class="btn">Открыть каталог</a>
+            </div>
+            <div class="hero-photo">
+                <img src="{% static 'img/hero.jpg' %}" alt="Спортсмен перед становой тягой">
+            </div>
+        </div>
+    </section>
+
+    <section class="plates" id="goals">
+        <div class="container">
+            <h2>Подбор по цели</h2>
+            <div class="barbell">
+                <div class="plates-row">
+                    {% for goal in goals %}
+                        <a href="{% url 'catalog' %}?goal={{ goal.pk }}" class="plate plate-{{ goal.color }}">
+                            <span class="plate-name">{{ goal.name }}</span>
+                            <span class="plate-count">{{ goal.products_count }} шт.</span>
+                        </a>
+                    {% endfor %}
+                    <span class="collar"></span>
+                </div>
+                <span class="shaft"></span>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block content %}
+    {% if weekly_offers %}
+        <div class="section-title">
+            <h2>Акции недели</h2>
+        </div>
+        <div class="coupons">
+            {% for offer in weekly_offers %}
+                <div class="coupon">
+                    <div class="coupon-text">
+                        <strong>−{{ offer.discount_percent }}%</strong>
+                        <p>{{ offer.description|default:"Скидка на весь заказ" }}</p>
+                        <p>До {{ offer.valid_until|date:"j E Y" }}</p>
+                    </div>
+                    <div class="coupon-code">
+                        <span>Промокод</span>
+                        <b>{{ offer.code }}</b>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="section-title">
+        <h2>Новинки</h2>
+        <a href="{% url 'catalog' %}" class="btn btn-secondary btn-small">Весь каталог</a>
+    </div>
+    <div class="grid">
+        {% for product in new_products %}
+            {% include 'includes/product_card.html' %}
+        {% empty %}
+            <p>Товары пока не добавлены.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section-title">
+        <h2>Категории</h2>
+    </div>
+    <div class="categories">
+        {% for category in categories %}
+            <a href="{% url 'catalog' %}?category={{ category.pk }}" class="category-tile">
+                {% if category.image %}
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" loading="lazy">
+                {% endif %}
+                <span>{{ category.name }}</span>
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if brands %}
+        <div class="section-title">
+            <h2>Бренды</h2>
+        </div>
+        <div class="brands">
+            {% for brand in brands %}
+                <a href="{% url 'catalog' %}?brand={{ brand.pk }}" class="brand-tile">
+                    <strong>{{ brand.name }}</strong>
+                    <span>{% if brand.country %}{{ brand.country }}, {% endif %}{{ brand.products_count }} шт.</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="store">
+        <img src="{% static 'img/gym.jpg' %}" alt="Тренажёрный зал" loading="lazy">
+        <div class="store-text">
+            <h2>Магазин рядом с залом</h2>
+            <p>Приходите на Ленина, 100: поможем подобрать протеин и экипировку, дадим попробовать вкусы. Постоянным покупателям выдаём дисконтную карту.</p>
+            <a href="{% url 'contacts' %}" class="btn btn-ghost">Как добраться</a>
+        </div>
+    </section>
+{% endblock %}

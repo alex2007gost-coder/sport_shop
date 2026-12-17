@@ -1,0 +1,46 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <div class="section-title">
+        <h1>Дисконтные карты</h1>
+        <a href="{% url 'panel_card_add' %}" class="btn">Выдать карту</a>
+    </div>
+
+    <form method="get" class="toolbar">
+        <input type="text" name="q" value="{{ q }}" placeholder="Номер карты, логин, фамилия">
+        <button type="submit" class="btn">Найти</button>
+        <a href="{% url 'panel_cards' %}" class="btn btn-secondary">Сбросить</a>
+    </form>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Номер</th>
+                    <th>Клиент</th>
+                    <th>Скидка</th>
+                    <th>Состояние</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for card in cards %}
+                    <tr>
+                        <td>{{ card.number }}</td>
+                        <td>{{ card.user.last_name }} {{ card.user.first_name }}<br><span class="muted">{{ card.user.username }}</span></td>
+                        <td>{{ card.discount_percent }}%</td>
+                        <td>{% if card.is_active %}Активна{% else %}<span class="text-danger">Заблокирована</span>{% endif %}</td>
+                        <td class="text-right">
+                            <div class="row-actions">
+                                <a href="{% url 'panel_card_edit' pk=card.pk %}" class="btn btn-secondary btn-small">Изменить</a>
+                                <a href="{% url 'panel_card_delete' pk=card.pk %}" class="btn btn-danger btn-small">Удалить</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">Карт нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

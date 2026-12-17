@@ -1,0 +1,536 @@
+[
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": {
+      "name": "Протеины",
+      "description": "Белковые смеси для роста и восстановления мышц",
+      "image": "categories/category_1.jpg"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": {
+      "name": "Гейнеры",
+      "description": "Белково-углеводные смеси для набора массы",
+      "image": "categories/category_2.jpg"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 3,
+    "fields": {
+      "name": "Аминокислоты",
+      "description": "BCAA, глютамин и другие аминокислоты",
+      "image": "categories/category_3.jpg"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 4,
+    "fields": {
+      "name": "Витамины и минералы",
+      "description": "Комплексы для поддержки здоровья спортсмена",
+      "image": "categories/category_4.jpg"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 5,
+    "fields": {
+      "name": "Жиросжигатели",
+      "description": "Л-карнитин и другие добавки для снижения веса",
+      "image": "categories/category_5.jpg"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 6,
+    "fields": {
+      "name": "Экипировка",
+      "description": "Шейкеры, перчатки, пояса и одежда для тренировок",
+      "image": "categories/category_6.jpg"
+    }
+  },
+  {
+    "model": "shop.brand",
+    "pk": 1,
+    "fields": {
+      "name": "Optimum Nutrition",
+      "country": "США",
+      "description": ""
+    }
+  },
+  {
+    "model": "shop.brand",
+    "pk": 2,
+    "fields": {
+      "name": "Maxler",
+      "country": "Германия",
+      "description": ""
+    }
+  },
+  {
+    "model": "shop.brand",
+    "pk": 3,
+    "fields": {
+      "name": "Geneticlab",
+      "country": "Россия",
+      "description": ""
+    }
+  },
+  {
+    "model": "shop.brand",
+    "pk": 4,
+    "fields": {
+      "name": "BioTech USA",
+      "country": "Венгрия",
+      "description": ""
+    }
+  },
+  {
+    "model": "shop.brand",
+    "pk": 5,
+    "fields": {
+      "name": "Myprotein",
+      "country": "Великобритания",
+      "description": ""
+    }
+  },
+  {
+    "model": "shop.brand",
+    "pk": 6,
+    "fields": {
+      "name": "SportGear",
+      "country": "Россия",
+      "description": ""
+    }
+  },
+  {
+    "model": "shop.goal",
+    "pk": 1,
+    "fields": {
+      "name": "Набор массы",
+      "color": "red"
+    }
+  },
+  {
+    "model": "shop.goal",
+    "pk": 2,
+    "fields": {
+      "name": "Похудение",
+      "color": "blue"
+    }
+  },
+  {
+    "model": "shop.goal",
+    "pk": 3,
+    "fields": {
+      "name": "Выносливость",
+      "color": "yellow"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "name": "Gold Standard 100% Whey 2270 г",
+      "category": 1,
+      "brand": 1,
+      "description": "Сывороточный протеин для роста мышц и восстановления после тренировок. 24 г белка в порции.",
+      "composition": "Изолят сывороточного белка, концентрат сывороточного белка, какао, лецитин, ароматизатор, подсластитель",
+      "certificate": "",
+      "image": "products/product_1.jpg",
+      "price": "6990.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:12.988Z",
+      "goals": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "name": "Whey Pro 900 г",
+      "category": 1,
+      "brand": 3,
+      "description": "Отечественный сывороточный протеин с хорошим соотношением цены и качества.",
+      "composition": "Концентрат сывороточного белка 80%, ароматизатор, сукралоза",
+      "certificate": "",
+      "image": "products/product_2.jpg",
+      "price": "1990.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:12.992Z",
+      "goals": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "name": "Impact Whey Isolate 1000 г",
+      "category": 1,
+      "brand": 5,
+      "description": "Изолят с минимумом жиров и углеводов — подходит при сушке.",
+      "composition": "Изолят сывороточного белка 90%, эмульгатор, ароматизатор",
+      "certificate": "",
+      "image": "products/product_3.jpg",
+      "price": "4290.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:12.995Z",
+      "goals": [
+        2
+      ]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "name": "Serious Mass 2720 г",
+      "category": 2,
+      "brand": 1,
+      "description": "Высококалорийный гейнер: 1250 ккал и 50 г белка в порции.",
+      "composition": "Мальтодекстрин, белковая смесь, какао, креатин, глютамин",
+      "certificate": "",
+      "image": "products/product_4.jpg",
+      "price": "5490.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:12.997Z",
+      "goals": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 5,
+    "fields": {
+      "name": "BCAA 2:1:1 Powder 420 г",
+      "category": 3,
+      "brand": 2,
+      "description": "Аминокислоты с разветвлённой цепью для защиты мышц от разрушения.",
+      "composition": "L-лейцин, L-изолейцин, L-валин, ароматизатор",
+      "certificate": "",
+      "image": "products/product_5.jpg",
+      "price": "1790.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:13.000Z",
+      "goals": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 6,
+    "fields": {
+      "name": "Glutamine 300 г",
+      "category": 3,
+      "brand": 4,
+      "description": "Глютамин для восстановления и поддержки иммунитета при интенсивных нагрузках.",
+      "composition": "L-глютамин 100%",
+      "certificate": "",
+      "image": "products/product_6.jpg",
+      "price": "1490.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:13.003Z",
+      "goals": [
+        3
+      ]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 7,
+    "fields": {
+      "name": "Opti-Men 90 таблеток",
+      "category": 4,
+      "brand": 1,
+      "description": "Витаминно-минеральный комплекс для мужчин, ведущих активный образ жизни.",
+      "composition": "Витамины A, C, D, E, группа B, цинк, магний, растительные экстракты",
+      "certificate": "",
+      "image": "products/product_7.jpg",
+      "price": "2390.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:13.005Z",
+      "goals": [
+        3
+      ]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 8,
+    "fields": {
+      "name": "L-Carnitine 3000 500 мл",
+      "category": 5,
+      "brand": 2,
+      "description": "Жидкий L-карнитин для использования жиров как источника энергии.",
+      "composition": "L-карнитин, вода, лимонная кислота, ароматизатор",
+      "certificate": "",
+      "image": "products/product_8.jpg",
+      "price": "1290.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:13.008Z",
+      "goals": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 9,
+    "fields": {
+      "name": "Шейкер с отсеком 700 мл",
+      "category": 6,
+      "brand": 6,
+      "description": "Шейкер с сеточкой и отсеком для порошка. Не содержит BPA.",
+      "composition": "",
+      "certificate": "",
+      "image": "products/product_9.jpg",
+      "price": "590.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:13.011Z",
+      "goals": []
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 10,
+    "fields": {
+      "name": "Перчатки для фитнеса",
+      "category": 6,
+      "brand": 6,
+      "description": "Перчатки с открытыми пальцами и усиленной ладонью.",
+      "composition": "",
+      "certificate": "",
+      "image": "products/product_10.jpg",
+      "price": "990.00",
+      "is_active": true,
+      "created_at": "2026-12-17T01:16:13.013Z",
+      "goals": []
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 1,
+    "fields": {
+      "product": 1,
+      "name": "Шоколад",
+      "stock": 12
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 2,
+    "fields": {
+      "product": 1,
+      "name": "Ваниль",
+      "stock": 8
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 3,
+    "fields": {
+      "product": 1,
+      "name": "Клубника",
+      "stock": 3
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 4,
+    "fields": {
+      "product": 2,
+      "name": "Шоколад",
+      "stock": 20
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 5,
+    "fields": {
+      "product": 2,
+      "name": "Банан",
+      "stock": 15
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 6,
+    "fields": {
+      "product": 2,
+      "name": "Без вкуса",
+      "stock": 6
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 7,
+    "fields": {
+      "product": 3,
+      "name": "Солёная карамель",
+      "stock": 9
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 8,
+    "fields": {
+      "product": 3,
+      "name": "Шоколад",
+      "stock": 4
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 9,
+    "fields": {
+      "product": 4,
+      "name": "Шоколад",
+      "stock": 7
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 10,
+    "fields": {
+      "product": 4,
+      "name": "Ваниль",
+      "stock": 2
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 11,
+    "fields": {
+      "product": 5,
+      "name": "Арбуз",
+      "stock": 14
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 12,
+    "fields": {
+      "product": 5,
+      "name": "Лимон",
+      "stock": 10
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 13,
+    "fields": {
+      "product": 6,
+      "name": "Без вкуса",
+      "stock": 18
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 14,
+    "fields": {
+      "product": 7,
+      "name": "90 таблеток",
+      "stock": 25
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 15,
+    "fields": {
+      "product": 8,
+      "name": "Вишня",
+      "stock": 11
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 16,
+    "fields": {
+      "product": 8,
+      "name": "Апельсин",
+      "stock": 1
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 17,
+    "fields": {
+      "product": 9,
+      "name": "Чёрный",
+      "stock": 30
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 18,
+    "fields": {
+      "product": 9,
+      "name": "Оранжевый",
+      "stock": 12
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 19,
+    "fields": {
+      "product": 10,
+      "name": "Размер S",
+      "stock": 5
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 20,
+    "fields": {
+      "product": 10,
+      "name": "Размер M",
+      "stock": 9
+    }
+  },
+  {
+    "model": "shop.variant",
+    "pk": 21,
+    "fields": {
+      "product": 10,
+      "name": "Размер L",
+      "stock": 0
+    }
+  },
+  {
+    "model": "shop.promocode",
+    "pk": 1,
+    "fields": {
+      "code": "SPORT10",
+      "description": "Скидка 10% на первый заказ",
+      "discount_percent": 10,
+      "valid_until": "2027-12-31",
+      "is_active": true,
+      "show_on_main": true
+    }
+  },
+  {
+    "model": "shop.promocode",
+    "pk": 2,
+    "fields": {
+      "code": "PROTEIN15",
+      "description": "Неделя протеина: −15% на весь заказ",
+      "discount_percent": 15,
+      "valid_until": "2027-06-30",
+      "is_active": true,
+      "show_on_main": true
+    }
+  }
+]

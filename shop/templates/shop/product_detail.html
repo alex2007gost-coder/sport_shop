@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} — СпортПит{% endblock %}
+
+{% block content %}
+    <a href="{% url 'catalog' %}" class="back-link">Назад в каталог</a>
+
+    <div class="product-detail">
+        <div class="product-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                Фото скоро появится
+            {% endif %}
+        </div>
+
+        <div>
+            <h1>{{ product.name }}</h1>
+            <div>
+                {% for goal in product.goals.all %}
+                    <a href="{% url 'catalog' %}?goal={{ goal.pk }}" class="badge plate-{{ goal.color }}">{{ goal.name }}</a>
+                {% endfor %}
+            </div>
+
+            <div class="label-panel">
+                <h3>О товаре</h3>
+                <table>
+                    <tbody>
+                        <tr><td>Бренд</td><td class="text-right"><strong>{{ product.brand }}</strong>{% if product.brand.country %}, {{ product.brand.country }}{% endif %}</td></tr>
+                        <tr><td>Категория</td><td class="text-right"><strong>{{ product.category }}</strong></td></tr>
+                    </tbody>
+                </table>
+                <div class="price">{{ product.price|floatformat:"0g" }} ₽</div>
+
+                {% if product.total_stock %}
+                    <form method="post" class="buy-form">
+                        {% csrf_token %}
+                        <p class="field-label">Вкус / размер</p>
+                        {{ form.variant.errors }}
+                        {{ form.variant }}
+
+                        <p class="field-label">Количество</p>
+                        {{ form.quantity.errors }}
+                        <div class="buy-row">
+                            <div class="qty" data-qty>
+                                <button type="button" class="qty-btn" data-step="-1" aria-label="Меньше">−</button>
+                                {{ form.quantity }}
+                                <button type="button" class="qty-btn" data-step="1" aria-label="Больше">+</button>
+                            </div>
+                            <button type="submit" class="btn">Добавить в корзину</button>
+                        </div>
+                    </form>
+                {% else %}
+                    <p class="text-danger">Товара сейчас нет в наличии.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="two-columns">
+        <div class="card">
+            <h3>Описание</h3>
+            <p>{{ product.description|linebreaksbr }}</p>
+            {% if product.composition %}
+                <h3>Состав</h3>
+                <p>{{ product.composition|linebreaksbr }}</p>
+            {% endif %}
+        </div>
+        <div class="card">
+            <h3>Сертификат</h3>
+            {% if product.certificate %}
+                <a href="{{ product.certificate.url }}" target="_blank" class="btn btn-secondary btn-small">Открыть сертификат</a>
+            {% else %}
+                <p class="muted">Сертификат пока не загружен. Его можно запросить у продавца в магазине.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

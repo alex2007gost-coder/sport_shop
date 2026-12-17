@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Регистрация — СпортПит{% endblock %}
+{% block content %}
+    <div class="auth">
+        <div class="auth-photo">
+            <img src="{% static 'img/run.jpg' %}" alt="Бегун в прыжке">
+        </div>
+        <div class="auth-form">
+            <h1>Регистрация</h1>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn">Зарегистрироваться</button>
+            </form>
+            <div class="auth-switch">
+                <span>Уже есть аккаунт?</span>
+                <a href="{% url 'login' %}" class="btn btn-secondary btn-small">Войти</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

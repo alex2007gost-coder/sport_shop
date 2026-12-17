@@ -1,0 +1,59 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <a href="{% url 'panel_orders' %}" class="back-link">Все заказы</a>
+    <h1>Заказ №{{ order.pk }}</h1>
+
+    <div class="two-columns">
+        <div class="card">
+            <p>Дата: {{ order.created_at|date:"d.m.Y H:i" }}</p>
+            <p>Клиент: {{ order.user.username }}</p>
+            <p>Получатель: {{ order.full_name }}, {{ order.phone }}</p>
+            <p>Адрес: {{ order.address }}</p>
+            {% if order.comment %}
+                <p>Комментарий: {{ order.comment }}</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Статус</h3>
+            <p><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn">Изменить статус</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                    <tr>
+                        <td>{{ item.product_name }}</td>
+                        <td>{{ item.price|floatformat:"2g" }} ₽</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.cost|floatformat:"2g" }} ₽</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="totals">
+            <p><span>Товары:</span> <span>{{ order.subtotal|floatformat:"2g" }} ₽</span></p>
+            {% if order.discount_percent %}
+                <p><span>Скидка {{ order.discount_percent }}%{% if order.promo_code %} (промокод {{ order.promo_code.code }}){% endif %}:</span> <span>−{{ order.discount_amount|floatformat:"2g" }} ₽</span></p>
+            {% endif %}
+            <p class="total"><span>Итого:</span> <span>{{ order.total|floatformat:"2g" }} ₽</span></p>
+        </div>
+    </div>
+{% endblock %}

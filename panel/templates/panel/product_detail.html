@@ -1,0 +1,52 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <a href="{% url 'panel_products' %}" class="back-link">Все товары</a>
+    <h1>{{ product.name }}</h1>
+
+    <div class="card">
+        <p>Категория: {{ product.category }}<br>Бренд: {{ product.brand }}</p>
+        <p>Цели: {% for goal in product.goals.all %}<span class="badge">{{ goal.name }}</span>{% empty %}не указаны{% endfor %}</p>
+        <p>Цена: <strong>{{ product.price|floatformat:"2g" }} ₽</strong></p>
+        <p>В каталоге: {% if product.is_active %}показывается{% else %}<span class="text-danger">скрыт</span>{% endif %}</p>
+        <p>Фото: {% if product.image %}загружено{% else %}нет{% endif %}<br>Сертификат: {% if product.certificate %}<a href="{{ product.certificate.url }}" target="_blank" class="btn btn-secondary btn-small">Открыть</a>{% else %}нет{% endif %}</p>
+        <div class="actions">
+            <a href="{% url 'panel_product_edit' pk=product.pk %}" class="btn">Редактировать</a>
+            <a href="{% url 'product_detail' pk=product.pk %}" class="btn btn-secondary">Открыть на сайте</a>
+            <a href="{% url 'panel_product_delete' pk=product.pk %}" class="btn btn-danger">Удалить</a>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Вкусы и размеры</h2>
+        <a href="{% url 'panel_variant_add' product_id=product.pk %}" class="btn">Добавить вариант</a>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Вкус / размер</th>
+                    <th>Остаток</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for variant in variants %}
+                    <tr>
+                        <td>{{ variant.name }}</td>
+                        <td>{{ variant.stock }} шт.</td>
+                        <td class="text-right">
+                            <div class="row-actions">
+                                <a href="{% url 'panel_variant_edit' pk=variant.pk %}" class="btn btn-secondary btn-small">Изменить</a>
+                                <a href="{% url 'panel_variant_delete' pk=variant.pk %}" class="btn btn-danger btn-small">Удалить</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3">Вариантов нет — товар нельзя купить, пока не добавлен хотя бы один.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

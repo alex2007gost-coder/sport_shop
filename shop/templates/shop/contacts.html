@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Контакты — СпортПит{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>Контакты и доставка</h1>
+        <p>Приходите в магазин или оформите заказ на сайте.</p>
+    </div>
+
+    <div class="store" style="margin-top: 0;">
+        <img src="{% static 'img/gym.jpg' %}" alt="Тренажёрный зал">
+        <div class="store-text">
+            <h2>Магазин в Чите</h2>
+            <p>ул. Ленина, 100<br>Ежедневно с 10:00 до 20:00</p>
+            <p>+7 (3022) 00-00-00<br>info@sportpit.ru</p>
+        </div>
+    </div>
+
+    <div class="grid" style="margin-top: 20px;">
+        <div class="card">
+            <h3>Доставка по городу</h3>
+            <p>Привозим за 1–2 дня. Менеджер позвонит, чтобы подтвердить заказ и время.</p>
+        </div>
+        <div class="card">
+            <h3>Самовывоз</h3>
+            <p>Заберите заказ в магазине в день оформления, если товар есть в наличии.</p>
+        </div>
+        <div class="card">
+            <h3>Дисконтная карта</h3>
+            <p>Выдаём постоянным покупателям. Скидка по карте действует на каждый заказ на сайте.</p>
+        </div>
+    </div>
+{% endblock %}

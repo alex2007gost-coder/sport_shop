@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог — СпортПит{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>Каталог</h1>
+        <p>Найдено товаров: {{ paginator.count }}</p>
+    </div>
+
+    <div class="catalog">
+        <details class="card filters" open{% if request.GET.q or request.GET.category or request.GET.goal or request.GET.brand or request.GET.price_min or request.GET.price_max or form.errors %} data-active{% endif %}>
+            <summary>Фильтры и сортировка</summary>
+            <form method="get">
+                {{ form.non_field_errors }}
+                {{ form.as_p }}
+                <div class="actions">
+                    <button type="submit" class="btn">Показать</button>
+                    <a href="{% url 'catalog' %}" class="btn btn-secondary">Сбросить</a>
+                </div>
+            </form>
+        </details>
+
+        <section>
+            {% if fuzzy_search and products %}
+                <p class="search-hint">Точных совпадений по запросу «{{ form.cleaned_data.q }}» нет. Показываем похожие товары.</p>
+            {% endif %}
+            <div class="grid">
+                {% for product in products %}
+                    {% include 'includes/product_card.html' %}
+                {% empty %}
+                    <p>По этим фильтрам ничего нет. Попробуйте убрать цену или бренд.</p>
+                {% endfor %}
+            </div>
+            {% include 'includes/pagination.html' %}
+        </section>
+    </div>
+{% endblock %}

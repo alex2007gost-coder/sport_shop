@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Вход — СпортПит{% endblock %}
+{% block content %}
+    <div class="auth">
+        <div class="auth-photo">
+            <img src="{% static 'img/gym.jpg' %}" alt="Зал со стойкой гантелей">
+        </div>
+        <div class="auth-form">
+            <h1>Вход</h1>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn">Войти</button>
+            </form>
+            <div class="auth-switch">
+                <span>Нет аккаунта?</span>
+                <a href="{% url 'signup' %}" class="btn btn-secondary btn-small">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

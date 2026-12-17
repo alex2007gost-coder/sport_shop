@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Заказ №{{ order.pk }} — СпортПит{% endblock %}
+
+{% block content %}
+    <a href="{% url 'account' %}" class="back-link">В личный кабинет</a>
+    <h1>Заказ №{{ order.pk }}</h1>
+
+    <div class="card">
+        <p>Статус: <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></p>
+        <p>Дата: {{ order.created_at|date:"d.m.Y H:i" }}</p>
+        <p>Получатель: {{ order.full_name }}, {{ order.phone }}</p>
+        <p>Адрес доставки: {{ order.address }}</p>
+        {% if order.comment %}
+            <p>Комментарий: {{ order.comment }}</p>
+        {% endif %}
+    </div>
+
+    <div class="card table-wrap">
+        <table class="table-stack">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                    <tr>
+                        <td class="cell-main">{{ item.product_name }}</td>
+                        <td data-label="Цена">{{ item.price|floatformat:"2g" }} ₽</td>
+                        <td data-label="Количество">{{ item.quantity }} шт.</td>
+                        <td data-label="Сумма" class="cell-strong">{{ item.cost|floatformat:"2g" }} ₽</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="totals">
+            <p><span>Товары:</span> <span>{{ order.subtotal|floatformat:"2g" }} ₽</span></p>
+            {% if order.discount_percent %}
+                <p><span>Скидка {{ order.discount_percent }}%{% if order.promo_code %} (промокод {{ order.promo_code.code }}){% endif %}:</span> <span>−{{ order.discount_amount|floatformat:"2g" }} ₽</span></p>
+            {% endif %}
+            <p class="total"><span>Итого:</span> <span>{{ order.total|floatformat:"2g" }} ₽</span></p>
+        </div>
+    </div>
+{% endblock %}

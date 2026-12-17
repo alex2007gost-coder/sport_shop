@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Корзина — СпортПит{% endblock %}
+
+{% block content %}
+    <div class="page-head"><h1>Корзина</h1></div>
+
+    {% if items %}
+        <div class="card table-wrap">
+            <table class="table-stack">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td class="cell-main">
+                                <a href="{% url 'product_detail' pk=item.product.pk %}">{{ item.product.name }}</a><br>
+                                <span class="muted">{{ item.variant.name }}, в наличии {{ item.variant.stock }} шт.</span>
+                            </td>
+                            <td data-label="Цена">{{ item.price|floatformat:"0g" }} ₽</td>
+                            <td data-label="Количество">
+                                <form method="post" action="{% url 'cart_update' variant_id=item.variant.pk %}" class="inline-form">
+                                    {% csrf_token %}
+                                    <div class="qty qty-small" data-qty data-max="{{ item.variant.stock }}">
+                                        <button type="button" class="qty-btn" data-step="-1" aria-label="Меньше">−</button>
+                                        {{ item.form.quantity }}
+                                        <button type="button" class="qty-btn" data-step="1" aria-label="Больше">+</button>
+                                    </div>
+                                    <button type="submit" class="btn btn-secondary btn-small">Обновить</button>
+                                </form>
+                            </td>
+                            <td data-label="Сумма" class="cell-strong">{{ item.cost|floatformat:"0g" }} ₽</td>
+                            <td class="cell-actions">
+                                <form method="post" action="{% url 'cart_remove' variant_id=item.variant.pk %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-danger btn-small">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="two-columns">
+            <div class="card">
+                <h3>Промокод</h3>
+                {% if promo_code %}
+                    <p>Применён промокод <strong>{{ promo_code.code }}</strong> (−{{ promo_code.discount_percent }}%)</p>
+                    <form method="post" action="{% url 'promo_remove' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-secondary btn-small">Убрать промокод</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'promo_apply' %}" class="inline-form">
+                        {% csrf_token %}
+                        {{ promo_form.code }}
+                        <button type="submit" class="btn btn-secondary">Применить</button>
+                    </form>
+                {% endif %}
+                {% if cart.get_card_percent %}
+                    <p>Ваша дисконтная карта даёт скидку {{ cart.get_card_percent }}%.</p>
+                {% endif %}
+            </div>
+
+            <div class="card totals">
+                <p><span>Товары:</span> <span>{{ cart.subtotal|floatformat:"2g" }} ₽</span></p>
+                {% if cart.get_discount_percent %}
+                    <p><span>Скидка {{ cart.get_discount_percent }}%:</span> <span>−{{ cart.get_discount|floatformat:"2g" }} ₽</span></p>
+                {% endif %}
+                <p class="total"><span>Итого:</span> <span>{{ cart.total|floatformat:"2g" }} ₽</span></p>
+                <a href="{% url 'checkout' %}" class="btn">Оформить заказ</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="card">
+            <p>Корзина пуста.</p>
+            <a href="{% url 'catalog' %}" class="btn">Перейти в каталог</a>
+        </div>
+    {% endif %}
+{% endblock %}

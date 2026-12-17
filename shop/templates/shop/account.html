@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Личный кабинет — СпортПит{% endblock %}
+
+{% block content %}
+    <div class="page-head"><h1>Личный кабинет</h1><p>{{ user.last_name }} {{ user.first_name }}</p></div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Профиль</h3>
+            <p>{{ user.last_name }} {{ user.first_name }}</p>
+            <p class="muted">Логин: {{ user.username }}<br>Email: {{ user.email|default:"—" }}<br>Телефон: {{ user.phone|default:"—" }}</p>
+            <a href="{% url 'logout_confirm' %}" class="btn btn-secondary btn-small">Выйти из аккаунта</a>
+        </div>
+
+        <div class="card">
+            <h3>Дисконтная карта</h3>
+            {% if discount_card %}
+                <p>№ {{ discount_card.number }}</p>
+                {% if discount_card.is_active %}
+                    <p><strong>Скидка {{ discount_card.discount_percent }}%</strong> на все заказы</p>
+                {% else %}
+                    <p class="text-danger">Карта заблокирована</p>
+                {% endif %}
+            {% else %}
+                <p class="muted">У вас пока нет дисконтной карты. Её выдаёт менеджер магазина постоянным покупателям.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Покупки</h3>
+            <p>Заказов: {{ orders|length }}</p>
+            <p>Выполнено на сумму: {{ done_total|floatformat:"2g" }} ₽</p>
+        </div>
+    </div>
+
+    <h2>История заказов</h2>
+    {% if orders %}
+        <div class="card table-wrap">
+            <table class="table-stack">
+                <thead>
+                    <tr>
+                        <th>Номер</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Сумма</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td class="cell-main"><strong>Заказ №{{ order.pk }}</strong></td>
+                            <td data-label="Дата">{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                            <td data-label="Статус"><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                            <td data-label="Сумма" class="cell-strong">{{ order.total|floatformat:"2g" }} ₽</td>
+                            <td class="text-right cell-actions"><a href="{% url 'order_detail' pk=order.pk %}" class="btn btn-secondary btn-small">Подробнее</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="card">
+            <p>Вы ещё ничего не заказывали.</p>
+            <a href="{% url 'catalog' %}" class="btn">Перейти в каталог</a>
+        </div>
+    {% endif %}
+{% endblock %}

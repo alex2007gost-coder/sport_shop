@@ -1,0 +1,76 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <h1>Статистика</h1>
+
+    <div class="grid-4">
+        <div class="stat">
+            <div class="value">{{ orders_total }}</div>
+            <div class="label">Всего заказов</div>
+        </div>
+        <div class="stat">
+            <div class="value">{{ orders_today }}</div>
+            <div class="label">Заказов сегодня</div>
+        </div>
+        <div class="stat">
+            <div class="value">{{ revenue|floatformat:"0g" }} ₽</div>
+            <div class="label">Выручка (завершённые)</div>
+        </div>
+        <div class="stat">
+            <div class="value">{{ revenue_month|floatformat:"0g" }} ₽</div>
+            <div class="label">Выручка за месяц</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Заказы по статусам</h2>
+    <div class="grid-4">
+        {% for item in status_stats %}
+            <a href="{% url 'panel_orders' %}?status={{ item.value }}" class="stat stat-{{ item.value }}">
+                <div class="value">{{ item.count }}</div>
+                <div class="label"><span class="status status-{{ item.value }}">{{ item.label }}</span></div>
+            </a>
+        {% endfor %}
+    </div>
+
+    <div class="grid-4" style="margin: 16px 0 20px;">
+        <div class="stat">
+            <div class="value">{{ products_count }}</div>
+            <div class="label">Товаров в каталоге</div>
+        </div>
+        <div class="stat">
+            <div class="value">{{ clients_count }}</div>
+            <div class="label">Клиентов</div>
+        </div>
+    </div>
+
+    <div class="two-columns">
+        <div class="card table-wrap">
+            <h3>Последние заказы</h3>
+            <table>
+                <tbody>
+                    {% for order in last_orders %}
+                        <tr>
+                            <td><a href="{% url 'panel_order_detail' pk=order.pk %}">№{{ order.pk }}</a></td>
+                            <td>{{ order.full_name }}</td>
+                            <td><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                            <td class="text-right">{{ order.total|floatformat:"0g" }} ₽</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td>Заказов пока нет.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Заканчиваются</h3>
+            <ul>
+                {% for variant in low_stock %}
+                    <li><a href="{% url 'panel_product_detail' pk=variant.product.pk %}">{{ variant }}</a> — {{ variant.stock }} шт.</li>
+                {% empty %}
+                    <li>Всё в наличии.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформление заказа — СпортПит{% endblock %}
+
+{% block content %}
+    <div class="page-head"><h1>Оформление заказа</h1></div>
+
+    <div class="two-columns">
+        <div class="card">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn">Подтвердить заказ</button>
+                <a href="{% url 'cart' %}" class="btn btn-secondary">Вернуться в корзину</a>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Ваш заказ</h3>
+            <ul>
+                {% for item in cart %}
+                    <li>{{ item.variant }} × {{ item.quantity }} — {{ item.cost|floatformat:"0g" }} ₽</li>
+                {% endfor %}
+            </ul>
+            <div class="totals">
+                <p><span>Товары:</span> <span>{{ cart.subtotal|floatformat:"2g" }} ₽</span></p>
+                {% if cart.get_discount_percent %}
+                    <p><span>Скидка {{ cart.get_discount_percent }}%:</span> <span>−{{ cart.get_discount|floatformat:"2g" }} ₽</span></p>
+                {% endif %}
+                <p class="total"><span>Итого:</span> <span>{{ cart.total|floatformat:"2g" }} ₽</span></p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

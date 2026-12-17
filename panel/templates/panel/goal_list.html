@@ -1,0 +1,38 @@
+{% extends 'panel/base_panel.html' %}
+
+{% block panel_content %}
+    <div class="section-title">
+        <h1>Цели</h1>
+        <a href="{% url 'panel_goal_add' %}" class="btn">Добавить цель</a>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Цвет блина</th>
+                    <th>Товаров</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for goal in goals %}
+                    <tr>
+                        <td>{{ goal.name }}</td>
+                        <td><span class="badge plate-{{ goal.color }}">{{ goal.get_color_display }}</span></td>
+                        <td>{{ goal.products_count }}</td>
+                        <td class="text-right">
+                            <div class="row-actions">
+                                <a href="{% url 'panel_goal_edit' pk=goal.pk %}" class="btn btn-secondary btn-small">Изменить</a>
+                                <a href="{% url 'panel_goal_delete' pk=goal.pk %}" class="btn btn-danger btn-small">Удалить</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4">Список пуст.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
