@@ -18,3 +18,7 @@ media/certificates/
 
 # Секреты
 .env
+
+staticfiles/
+.vercel/
+.env.local

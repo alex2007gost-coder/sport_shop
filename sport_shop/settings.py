@@ -1,17 +1,26 @@
 import os
+import urllib.parse
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Локально работает «из коробки». На сервере задайте переменные окружения:
-#   DJANGO_DEBUG=0  DJANGO_SECRET_KEY=<длинный случайный ключ>  DJANGO_ALLOWED_HOSTS=example.ru,www.example.ru
-DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
+ON_VERCEL = bool(os.environ.get('VERCEL'))
+
+DEBUG = os.environ.get('DJANGO_DEBUG', '0' if ON_VERCEL else '1') == '1'
 
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-=mp3jf$#bf-(v5n+x(lc_1za$t3xy5c8l72$y)&u(gk#$xu1zk')
 if not DEBUG and SECRET_KEY.startswith('django-insecure-'):
     raise RuntimeError('В продакшене задайте переменную окружения DJANGO_SECRET_KEY')
 
 ALLOWED_HOSTS = [host for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if host]
+
+CSRF_TRUSTED_ORIGINS = []
+
+if ON_VERCEL:
+    ALLOWED_HOSTS.append('.vercel.app')
+    CSRF_TRUSTED_ORIGINS.append('https://*.vercel.app')
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
@@ -61,12 +70,27 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'sport_shop.wsgi.application'
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if os.environ.get('DATABASE_URL'):
+    database_url = urllib.parse.urlparse(os.environ['DATABASE_URL'])
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': database_url.path.lstrip('/'),
+            'USER': urllib.parse.unquote(database_url.username or ''),
+            'PASSWORD': urllib.parse.unquote(database_url.password or ''),
+            'HOST': database_url.hostname,
+            'PORT': database_url.port or 5432,
+            'OPTIONS': dict(urllib.parse.parse_qsl(database_url.query)),
+            'CONN_MAX_AGE': 60,
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -96,6 +120,8 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = 'media/'
 
